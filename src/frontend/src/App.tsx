@@ -10,6 +10,7 @@ import CarpetCleaningPage from "@/pages/services/CarpetCleaningPage";
 import OvenCleaningPage from "@/pages/services/OvenCleaningPage";
 import VacateCleaningPage from "@/pages/services/VacateCleaningPage";
 import WindowCleaningPage from "@/pages/services/WindowCleaningPage";
+import SuburbPage from "@/pages/suburbs/SuburbPage";
 import {
   Navigate,
   RouterProvider,
@@ -90,6 +91,13 @@ const bathroomCleaningRoute = createRoute({
   component: BathroomCleaningPage,
 });
 
+// Suburb pages
+const suburbRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/suburbs/$suburb",
+  component: SuburbPage,
+});
+
 // 404 catch-all
 const notFoundRoute = createRoute({
   getParentRoute: () => rootRoute,
@@ -108,6 +116,7 @@ const routeTree = rootRoute.addChildren([
   ovenCleaningRoute,
   windowCleaningRoute,
   bathroomCleaningRoute,
+  suburbRoute,
   notFoundRoute,
 ]);
 

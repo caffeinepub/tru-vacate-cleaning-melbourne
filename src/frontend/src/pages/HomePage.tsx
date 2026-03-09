@@ -6,6 +6,7 @@ import {
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { useMetaTags } from "@/hooks/useMetaTags";
+import { suburbs } from "@/pages/suburbs/suburbsData";
 import { Link } from "@tanstack/react-router";
 import {
   Award,
@@ -694,9 +695,66 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── FAQ ── */}
+      {/* ── Service Areas / Suburbs ── */}
       <section
         className="py-20 bg-background"
+        aria-label="Vacate cleaning Melbourne suburbs service areas"
+        data-ocid="suburbs.section"
+      >
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-14">
+            <span className="inline-block text-brand-teal font-display font-bold text-sm tracking-widest uppercase mb-3">
+              Service Areas
+            </span>
+            <h2 className="font-display text-4xl md:text-5xl font-black text-brand-navy-deep mb-4">
+              Vacate Cleaning Across Melbourne Suburbs
+            </h2>
+            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+              We service all Melbourne suburbs. Click your suburb to learn more
+              about our local vacate cleaning service.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {suburbs.map((suburb, i) => (
+              <Link
+                key={suburb.slug}
+                to="/suburbs/$suburb"
+                params={{ suburb: suburb.slug }}
+                data-ocid={`suburbs.item.${i + 1}`}
+                className="bg-card border border-border rounded-xl p-4 hover:border-brand-teal hover:shadow-brand transition-all group flex items-center justify-between"
+              >
+                <div>
+                  <div className="font-display font-bold text-brand-navy-deep text-base group-hover:text-brand-teal transition-colors">
+                    {suburb.name}
+                  </div>
+                  <div className="text-muted-foreground text-sm mt-0.5">
+                    Vacate Cleaning
+                  </div>
+                </div>
+                <ChevronRight className="h-5 w-5 text-brand-teal group-hover:translate-x-1 transition-transform flex-shrink-0" />
+              </Link>
+            ))}
+          </div>
+
+          <div className="text-center mt-10">
+            <p className="text-muted-foreground text-sm">
+              Don't see your suburb?{" "}
+              <Link
+                to="/contact"
+                className="text-brand-teal font-semibold hover:underline"
+              >
+                Contact us
+              </Link>{" "}
+              — we cover all of Greater Melbourne.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* ── FAQ ── */}
+      <section
+        className="py-20 section-alt"
         aria-label="Frequently asked questions about bond cleaning Melbourne"
       >
         <div className="container mx-auto px-4">
